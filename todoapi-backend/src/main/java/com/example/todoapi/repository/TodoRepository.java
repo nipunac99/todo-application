@@ -8,7 +8,10 @@ import java.util.List;
 
 @Repository
 public interface TodoRepository extends MongoRepository<Todo, String> {
-    
-   
+
     List<Todo> findByCompleted(Boolean completed);
+
+    void deleteByCompleted(Boolean completed);
+
+    long countByCompleted(Boolean completed);
 }

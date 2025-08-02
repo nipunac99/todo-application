@@ -9,7 +9,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+
+import java.util.Map;
 
 @CrossOrigin(origins = "http://localhost:3000")
 @RestController
@@ -56,4 +61,24 @@ public class TodoController {
         todoService.deleteTodo(id);
         return ResponseEntity.noContent().build();
     }
+
+    /**
+     * Clear all completed todos
+     * DELETE /api/todos/completed
+     * 
+     * @return 200 OK with details about deleted todos
+     */
+    @DeleteMapping("/completed")
+    public ResponseEntity<Map<String, Object>> clearCompletedTodos() {
+        long deletedCount = todoService.clearCompletedTodos();
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Completed todos cleared successfully");
+        response.put("deletedCount", deletedCount);
+        response.put("remainingTodos", todoService.getPendingTodoCount());
+        response.put("timestamp", LocalDateTime.now());
+
+        return ResponseEntity.ok(response);
+    }
+
 }

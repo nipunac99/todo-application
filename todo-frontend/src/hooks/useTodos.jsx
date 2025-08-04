@@ -11,6 +11,7 @@ export const useTodos = () => {
     loadTodos();
   }, []);
 
+  //Fetches all todos from the server.
   const loadTodos = async () => {
     try {
       setLoading(true);
@@ -25,6 +26,7 @@ export const useTodos = () => {
     }
   };
 
+  //Creates a new todo with the given text.
   const addTodo = async (text) => {
     if (!text.trim()) return;
 
@@ -36,6 +38,7 @@ export const useTodos = () => {
       console.error("Error adding todo:", err);
     }
   };
+
 
   const toggleTodo = async (id) => {
     const todo = todos.find((t) => t.id === id);
@@ -62,6 +65,7 @@ export const useTodos = () => {
     }
   };
 
+  //Removes the todo from UI immediately 
   const deleteTodo = async (id) => {
     // Optimistic update
     const todoToDelete = todos.find((t) => t.id === id);
@@ -77,6 +81,7 @@ export const useTodos = () => {
     }
   };
 
+  // Optimistically updates the todo text.
   const editTodo = async (id, newText) => {
     if (!newText.trim()) return;
 
@@ -100,6 +105,7 @@ export const useTodos = () => {
     }
   };
 
+  //Removes all completed todos from UI.
   const clearCompleted = async () => {
     const completedTodos = todos.filter((t) => t.completed);
 
@@ -117,6 +123,7 @@ export const useTodos = () => {
   };
 
   // Computed values
+  //Separates todos into active and completed.
   const activeTodos = todos.filter((todo) => !todo.completed);
   const completedTodos = todos.filter((todo) => todo.completed);
   const activeCount = activeTodos.length;
